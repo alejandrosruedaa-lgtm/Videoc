@@ -1,0 +1,67 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s04-x { left: 800px; top: 190px; }
+    .s04-c { position: absolute; display: flex; align-items: center; gap: 18px; padding: 16px 30px 16px 16px; width: 330px; }
+    .s04-c .iconc { width: 64px; height: 64px; }
+    .s04-c span { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    #s04-c1 { left: 250px; top: 360px; } #s04-c2 { left: 1340px; top: 360px; } #s04-c3 { left: 230px; top: 640px; }
+    #s04-c4 { left: 1370px; top: 640px; } #s04-c5 { left: 795px; top: 800px; }
+    #s04-bw { left: 150px; top: 150px; }
+    #s04-h { position: absolute; left: 1280px; top: 150px; width: 520px; font-size: 60px; }
+    .s04-p { left: 1280px; font-size: 36px; }
+    .s04-p .iconc { width: 56px; height: 56px; }
+    #s04-p1 { top: 500px; } #s04-p2 { top: 600px; } #s04-p3 { top: 700px; }
+    #s04-brand { position: absolute; left: 1280px; top: 830px; font-size: 30px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="s04-cam" class="cam">
+      <div id="s04-x" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="980" data-h="580"><div id="s04-xcv" class="bw-cv" data-nw="3060" data-nh="1070"><img src="assets/capturas/00-excel-antes-suave.png" alt="" /></div></div></div>
+      <div id="s04-c1" class="card s04-c"><div class="iconc"><i data-icon="sheet"></i></div><span>Hoja de cálculo</span></div>
+      <div id="s04-c2" class="card s04-c"><div class="iconc"><i data-icon="mail"></i></div><span>Correos</span></div>
+      <div id="s04-c3" class="card s04-c"><div class="iconc"><i data-icon="folder"></i></div><span>Carpetas</span></div>
+      <div id="s04-c4" class="card s04-c"><div class="iconc"><i data-icon="file-text"></i></div><span>Actas</span></div>
+      <div id="s04-c5" class="card s04-c"><div class="iconc"><i data-icon="globe"></i></div><span>SECOP</span></div>
+
+      <div id="s04-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1040" data-h="690"><div id="s04-cv" class="bw-cv" data-nw="3200" data-nh="2586"><img src="assets/capturas/01-inicio.png" alt="Inicio del sitio Contractual" /></div></div></div>
+      <h2 id="s04-h" class="h"><span class="w">Un</span> <span class="w">solo</span> <span class="w">lugar</span> <span class="w">para</span> <span class="w">el</span> <span class="w mint">ciclo</span> <span class="w mint">contractual.</span></h2>
+      <div id="s04-p1" class="pill s04-p"><div class="iconc"><i data-icon="file-plus"></i></div>Registrar</div>
+      <div id="s04-p2" class="pill s04-p"><div class="iconc"><i data-icon="user-check"></i></div>Supervisar</div>
+      <div id="s04-p3" class="pill s04-p"><div class="iconc"><i data-icon="folder-check"></i></div>Liquidar</div>
+      <div id="s04-brand"><span class="mint">Contractual</span> | Gerencia Catastro</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s04-cam", { scale: 1 }, { scale: 1.035, duration: 7.4, ease: "none" }, 0);
+      // Estado heredado de la escena anterior
+      const c = view("#s04-xcv", [0, 0, 1880, 1070]);
+      tl.fromTo("#s04-xcv", { scale: c.scale, x: c.x, y: c.y }, { scale: c.scale, x: c.x, y: c.y, duration: 0.01 }, 0);
+      tl.fromTo("#s04-x", { x: -330, y: 60, scale: 0.58, opacity: 0.55 }, { x: -330, y: 60, scale: 0.3, opacity: 0, duration: 0.6, ease: "power3.in" }, 0.05);
+      const off = [["#s04-c1", -70, -30, -4], ["#s04-c2", 70, -30, 3], ["#s04-c3", -80, 20, 3], ["#s04-c4", 80, 20, -3], ["#s04-c5", 0, 10, 2]];
+      off.forEach(([s, dx, dy, r]) => {
+        const el = document.querySelector(s); const L = parseFloat(getComputedStyle(el).left), T = parseFloat(getComputedStyle(el).top);
+        // Las tarjetas se juntan en el centro
+        tl.fromTo(s, { x: dx, y: dy, rotation: r, scale: 1, opacity: 1 },
+          { x: 960 - (L + 165), y: 560 - (T + 48), rotation: 0, scale: 0.3, opacity: 0, duration: 0.6, ease: "power3.in" }, 0.08);
+      });
+      // ... y se convierten en el Inicio del sitio
+      tl.fromTo("#s04-bw", { x: 290, y: 40, scale: 0.25, opacity: 0, rotation: 3 }, { x: 0, y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.9, ease: "back.out(1.3)" }, 0.55);
+      const a = view("#s04-cv", [0, 0, 3200, 2116]), b = view("#s04-cv", [0, 470, 3200, 2116]);
+      tl.fromTo("#s04-cv", { scale: a.scale, x: a.x, y: a.y }, { scale: b.scale, x: b.x, y: b.y, duration: 6.2, ease: "sine.inOut" }, 1.1);
+      words(tl, "#s04-h", [1.74, 1.86, 2.54, 2.96, 3.58, 3.72, 4.04]);
+      [["#s04-p1", 4.3], ["#s04-p2", 4.55], ["#s04-p3", 4.8]].forEach(([s, t]) => {
+        tl.fromTo(s, { x: 120, scale: 0.6, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.2)" }, t);
+      });
+      tl.fromTo("#s04-brand", { y: 30, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 5.08);
+      tl.to(["#s04-h", "#s04-brand", ".s04-p"], { opacity: 0, x: 80, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 7.0);
+      tl.to("#s04-bw", { opacity: 0, scale: 0.94, y: -30, duration: 0.3, ease: "power2.in" }, 7.05);
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

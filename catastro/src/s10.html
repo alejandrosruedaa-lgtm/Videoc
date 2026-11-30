@@ -1,0 +1,47 @@
+<template>
+  <style>
+    /*SHARED*/
+    .s10-t { position: absolute; left: 150px; top: 112px; font-size: 56px; }
+    #s10-bw { left: 150px; top: 230px; }
+    #s10-m { left: 1290px; top: 260px; width: 480px; }
+    #s10-n { left: 1250px; top: 70px; width: 540px; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div id="s10-cam" class="cam">
+      <h2 id="s10-ha" class="h s10-t"><span class="w">Cambios</span> <span class="w mint">al</span> <span class="w mint">día.</span></h2>
+      <h2 id="s10-hb" class="h s10-t"><span class="w">Alertas</span> <span class="w">antes</span> <span class="w">de</span> <span class="w">cada</span> <span class="w mint">vencimiento.</span></h2>
+      <div id="s10-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1080" data-h="600"><div id="s10-cv" class="bw-cv" data-nw="3064" data-nh="1305"><img src="assets/capturas/06-modificaciones.png" alt="Modificaciones contractuales" />
+          <div id="s10-h1" class="hl" data-r="1185,330,310,980"></div>
+          <div id="s10-h2" class="hl" data-r="1905,330,250,980"></div></div></div></div>
+      <div id="s10-m" class="notif"><img src="assets/capturas/09-correo-modificacion.png" alt="Correo: modificación contractual registrada" /></div>
+      <div id="s10-n" class="notif"><img src="assets/capturas/07-correo-alerta.png" alt="Correo: alerta de vencimiento" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-cam", { scale: 1 }, { scale: 1.03, duration: 6.8, ease: "none" }, 0);
+      words(tl, "#s10-ha", [0.34, 1.9, 2.0]);
+      floatIn(tl, "#s10-bw", 0.05, { r: -2 });
+      const a = view("#s10-cv", [0, 0, 2400, 1000]);
+      tl.fromTo("#s10-cv", { scale: a.scale, x: a.x, y: a.y }, { scale: a.scale * 1.05, x: a.x, y: a.y, duration: 6.6, ease: "none" }, 0.1);
+      // Tipo de modificación y nueva fecha final
+      glowIn(tl, "#s10-h1", 1.12);
+      tl.to("#s10-h1", { opacity: 0, duration: 0.3 }, 1.95);
+      glowIn(tl, "#s10-h2", 1.9);
+      tl.to("#s10-h2", { opacity: 0, duration: 0.3 }, 3.3);
+      floatIn(tl, "#s10-m", 2.2, { r: 5, x: 120 });
+      // Alerta antes de cada vencimiento: entra como notificación
+      tl.to("#s10-ha", { y: -30, opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 3.05);
+      words(tl, "#s10-hb", [3.5, 3.66, 3.78, 3.9, 4.04]);
+      tl.to("#s10-m", { opacity: 0.4, scale: 0.94, duration: 0.5 }, 3.3);
+      tl.fromTo("#s10-n", { x: 640, y: -300, rotation: 8, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 3.3);
+      tl.to("#s10-n", { y: -14, duration: 2.0, ease: "sine.inOut" }, 4.0);
+      tl.to(["#s10-hb", "#s10-bw", "#s10-m", "#s10-n"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 6.5);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

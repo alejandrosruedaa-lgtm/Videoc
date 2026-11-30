@@ -1,0 +1,35 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s02-h { position: absolute; left: 150px; top: 250px; width: 600px; font-size: 62px; }
+    #s02-p { left: 150px; top: 640px; font-size: 40px; }
+    #s02-p .iconc { width: 58px; height: 58px; }
+    #s02-bw { left: 800px; top: 190px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-cam" class="cam">
+      <h2 id="s02-h" class="h"><span class="w">Hoy,</span> <span class="w">el</span> <span class="w">seguimiento</span> <span class="w">se</span> <span class="w">apoya</span> <span class="w">en</span> <span class="w">una</span> <span class="w mint">hoja</span> <span class="w mint">de</span> <span class="w mint">cálculo</span></h2>
+      <div id="s02-p" class="pill"><div class="iconc"><i data-icon="sheet"></i></div>más de 30 columnas</div>
+      <div id="s02-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="980" data-h="580"><div id="s02-cv" class="bw-cv" data-nw="3060" data-nh="1070"><img src="assets/capturas/00-excel-antes-suave.png" alt="Hoja de cálculo «Estado de la contratación»" /></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s02-cam", { scale: 1 }, { scale: 1.04, duration: 7.25, ease: "none" }, 0);
+      // La hoja de cálculo entra inclinada y hace zoom lento sobre las columnas
+      tl.fromTo("#s02-bw", { y: 360, rotation: -7, rotationY: 22, opacity: 0, scale: 0.85 },
+        { y: 0, rotation: -3, rotationY: 8, opacity: 1, scale: 1, duration: 1.1, ease: "back.out(1.1)" }, 0.05);
+      tl.to("#s02-bw", { rotation: -1.5, rotationY: 4, duration: 6.0, ease: "sine.inOut" }, 1.15);
+      const a = view("#s02-cv", [0, 0, 1650, 980]), b = view("#s02-cv", [700, 60, 1150, 680]);
+      tl.fromTo("#s02-cv", { scale: a.scale, x: a.x, y: a.y }, { scale: b.scale, x: b.x, y: b.y, duration: 7.0, ease: "sine.inOut" }, 0.1);
+      words(tl, "#s02-h", [0.16, 0.26, 0.36, 2.0, 2.1, 2.2, 2.3, 3.0, 3.12, 3.24]);
+      tl.fromTo("#s02-p", { scale: 0, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.5, ease: "back.out(2.4)" }, 4.4);
+      tl.to(["#s02-h", "#s02-p"], { x: -120, opacity: 0, filter: "blur(10px)", duration: 0.35, ease: "power2.in", stagger: 0.05 }, 6.85);
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

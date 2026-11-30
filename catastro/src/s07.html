@@ -1,0 +1,45 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s07-h { position: absolute; left: 150px; top: 110px; font-size: 58px; }
+    #s07-bw { left: 150px; top: 230px; }
+    #s07-cur { left: 1200px; top: 1000px; }
+    #s07-rip { left: 796px; top: 554px; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div id="s07-cam" class="cam">
+      <h2 id="s07-h" class="h"><span class="w">Supervisión</span> <span class="w">designada</span> <span class="w">y</span> <span class="w mint">documentada.</span></h2>
+      <div id="s07-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1620" data-h="640"><div id="s07-cv" class="bw-cv" data-nw="3064" data-nh="1305"><img src="assets/capturas/04-designaciones.png" alt="Designaciones de supervisión" />
+          <div id="s07-h1" class="hl" data-r="2070,320,960,960"></div>
+          <div id="s07-h2" class="hl" data-r="1185,320,290,960"></div></div></div></div>
+      <div id="s07-rip" class="ripple"></div>
+      <div id="s07-cur" class="cursor"><i data-icon="mouse-pointer-2"></i></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s07-cam", { scale: 1 }, { scale: 1.03, duration: 4.95, ease: "none" }, 0);
+      words(tl, "#s07-h", [0.22, 0.48, 1.96, 2.22]);
+      floatIn(tl, "#s07-bw", 0.05, { r: -2 });
+      const f = view("#s07-cv", [0, 0, 3064, 1211]), s = view("#s07-cv", [1400, 200, 1664, 658]), p = view("#s07-cv", [600, 200, 1664, 658]);
+      tl.fromTo("#s07-cv", { scale: f.scale, x: f.x, y: f.y }, { scale: f.scale * 1.03, x: f.x, y: f.y, duration: 1.9, ease: "none" }, 0.05);
+      // Columna Supervisores designados
+      tl.to("#s07-cv", { scale: s.scale, x: s.x, y: s.y, duration: 0.7, ease: "power3.inOut" }, 1.95);
+      glowIn(tl, "#s07-h1", 2.22);
+      tl.to("#s07-h1", { opacity: 0, duration: 0.25 }, 3.3);
+      // Acta en PDF
+      tl.to("#s07-cv", { scale: p.scale, x: p.x, y: p.y, duration: 0.7, ease: "power3.inOut" }, 3.25);
+      glowIn(tl, "#s07-h2", 3.52);
+      tl.fromTo("#s07-cur", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.4);
+      tl.to("#s07-cur", { x: -349, y: -391, duration: 0.6, ease: "power3.out" }, 3.45);
+      tl.to("#s07-cur", { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1 }, 4.1);
+      tl.fromTo("#s07-rip", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 4.12);
+      tl.to(["#s07-h", "#s07-bw", "#s07-cur"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 4.68);
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>

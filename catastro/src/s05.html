@@ -1,0 +1,50 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s05-h { position: absolute; left: 150px; top: 110px; font-size: 58px; }
+    #s05-a { left: 130px; top: 260px; }
+    #s05-b { left: 1060px; top: 250px; }
+    #s05-cur { left: 900px; top: 980px; }
+    #s05-rip { left: 365px; top: 585px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div id="s05-cam" class="cam">
+      <h2 id="s05-h" class="h"><span class="w">Cada</span> <span class="w">contrato,</span> <span class="w">con</span> <span class="w">su</span> <span class="w">expediente</span> <span class="w mint">organizado.</span></h2>
+      <div id="s05-a" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="860" data-h="520"><div id="s05-acv" class="bw-cv" data-nw="3064" data-nh="1493"><img src="assets/capturas/03-expedientes-lista.png" alt="Expedientes contractuales: una carpeta por contrato" />
+          <div id="s05-row" class="hl" data-r="30,690,1500,96"></div></div></div></div>
+      <div id="s05-b" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="760" data-h="520"><div id="s05-bcv" class="bw-cv" data-nw="3064" data-nh="1211"><img src="assets/capturas/03-expediente.png" alt="Carpetas del expediente de un contrato" />
+          <div class="mask s05-m" data-r="60,394,2940,96"></div><div class="mask s05-m" data-r="60,490,2940,96"></div><div class="mask s05-m" data-r="60,586,2940,96"></div>
+          <div class="mask s05-m" data-r="60,682,2940,96"></div><div class="mask s05-m" data-r="60,778,2940,96"></div><div class="mask s05-m" data-r="60,873,2940,96"></div>
+          <div class="mask s05-m" data-r="60,969,2940,96"></div></div></div></div>
+      <div id="s05-rip" class="ripple"></div>
+      <div id="s05-cur" class="cursor"><i data-icon="mouse-pointer-2"></i></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s05-cam", { scale: 1 }, { scale: 1.035, duration: 6.35, ease: "none" }, 0);
+      words(tl, "#s05-h", [0.18, 0.44, 3.56, 3.64, 3.74, 4.5]);
+      floatIn(tl, "#s05-a", 0.1, { r: -3 });
+      const a = view("#s05-acv", [0, 0, 1900, 1150]);
+      tl.fromTo("#s05-acv", { scale: a.scale, x: a.x, y: a.y }, { scale: a.scale * 1.05, x: a.x, y: a.y, duration: 6.2, ease: "none" }, 0.1);
+      // El cursor señala una fila y abre su expediente
+      tl.fromTo("#s05-cur", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.9);
+      tl.to("#s05-cur", { x: -480, y: -340, duration: 0.9, ease: "power3.inOut" }, 2.0);
+      tl.to("#s05-cur", { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1 }, 3.1);
+      tl.fromTo("#s05-rip", { scale: 0.2, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 3.12);
+      glowIn(tl, "#s05-row", 3.12);
+      tl.to("#s05-cur", { opacity: 0, duration: 0.3 }, 3.8);
+      floatIn(tl, "#s05-b", 3.3, { r: 4, x: -200 });
+      const b = view("#s05-bcv", [0, 250, 1750, 850]);
+      tl.fromTo("#s05-bcv", { scale: b.scale, x: b.x, y: b.y }, { scale: b.scale * 1.06, x: b.x, y: b.y - 6, duration: 3.0, ease: "none" }, 3.3);
+      // Las carpetas de cada etapa aparecen una a una
+      Q(".s05-m").forEach((m, i) => tl.fromTo(m, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.out" }, 3.95 + i * 0.22));
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,13 @@
+Departamento Administrativo de Planeación. Gerencia de Catastro.
+La gestión contractual de la Gerencia se ha apoyado en una hoja de cálculo de más de treinta columnas, alimentada a mano.
+La información existía, pero estaba repartida entre correos, carpetas y actas. El seguimiento dependía del control manual.
+Hoy, la Gerencia cuenta con un espacio único para todo el ciclo contractual: Contractual, Gerencia de Catastro.
+Cada contrato o convenio se registra una sola vez, y su expediente se organiza de forma automática.
+Contratos y convenios quedan en un mismo lugar, con su valor, su modalidad y su fecha final vigente, siempre al día.
+Cada designación de supervisión queda registrada, con su acta y su historial.
+Los informes de supervisión de cada mes se generan solos, con sus plazos calculados en días hábiles.
+Cada supervisor ve sus pendientes, y cada informe queda vinculado a su contrato y a su expediente.
+Las modificaciones actualizan las fechas del contrato… y las alertas llegan por correo antes de cada vencimiento.
+Cuando el contrato termina, el sistema avisa el plazo de liquidación y señala la carpeta donde debe quedar cada documento.
+Del registro a la liquidación, cada etapa queda documentada y con seguimiento.
+Información organizada. Para una gestión contractual oportuna y verificable.

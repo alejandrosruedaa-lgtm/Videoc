@@ -1,0 +1,43 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s06-h { position: absolute; left: 150px; top: 110px; font-size: 58px; }
+    #s06-bw { left: 150px; top: 230px; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-cam" class="cam">
+      <h2 id="s06-h" class="h"><span class="w">Contratos</span> <span class="w">y</span> <span class="w">convenios,</span> <span class="w mint">siempre</span> <span class="w mint">al</span> <span class="w mint">día.</span></h2>
+      <div id="s06-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1620" data-h="640"><div id="s06-cv" class="bw-cv" data-nw="3064" data-nh="1593"><img src="assets/capturas/02-contratos.png" alt="Contratos y Convenios" />
+          <div id="s06-h1" class="hl" data-r="2130,330,280,1240"></div>
+          <div id="s06-h2" class="hl" data-r="965,330,345,1240"></div>
+          <div id="s06-h3" class="hl" data-r="2430,330,400,1240"></div></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-cam", { scale: 1 }, { scale: 1.03, duration: 7.45, ease: "none" }, 0);
+      words(tl, "#s06-h", [0.21, 0.67, 0.79, 2.35, 2.47, 2.59]);
+      floatIn(tl, "#s06-bw", 0.05, { r: 2 });
+      // Zoom recorriendo Valor total, Modalidad y Fecha final vigente (orden de la voz)
+      const f = view("#s06-cv", [0, 0, 3064, 1211]), v = view("#s06-cv", [1420, 300, 1700, 672]),
+        m = view("#s06-cv", [290, 300, 1700, 672]), d = view("#s06-cv", [1750, 300, 1700, 672]);
+      tl.fromTo("#s06-cv", { scale: f.scale, x: f.x, y: f.y }, { scale: f.scale * 1.03, x: f.x, y: f.y, duration: 3.0, ease: "none" }, 0.05);
+      tl.to("#s06-cv", { scale: v.scale, x: v.x, y: v.y, duration: 0.7, ease: "power3.inOut" }, 3.05);
+      glowIn(tl, "#s06-h1", 3.27);
+      tl.to("#s06-h1", { opacity: 0, duration: 0.25 }, 3.9);
+      tl.to("#s06-cv", { scale: m.scale, x: m.x, y: m.y, duration: 0.7, ease: "power3.inOut" }, 3.85);
+      glowIn(tl, "#s06-h2", 4.03);
+      tl.to("#s06-h2", { opacity: 0, duration: 0.25 }, 4.95);
+      tl.to("#s06-cv", { scale: d.scale, x: d.x, y: d.y, duration: 0.8, ease: "power3.inOut" }, 4.9);
+      glowIn(tl, "#s06-h3", 5.09);
+      tl.to("#s06-h3", { opacity: 0, duration: 0.3 }, 6.4);
+      tl.to("#s06-cv", { scale: f.scale, x: f.x, y: f.y, duration: 0.8, ease: "power3.inOut" }, 6.35);
+      tl.to(["#s06-h", "#s06-bw"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 7.15);
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

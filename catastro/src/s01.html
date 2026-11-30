@@ -1,0 +1,33 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s01-glow { position: absolute; left: 460px; top: 40px; width: 1000px; height: 1000px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(58,249,162,.42) 0%, rgba(58,249,162,.12) 38%, rgba(58,249,162,0) 66%); }
+    #s01-k { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font-size: 30px; }
+    #s01-line { position: absolute; left: 760px; top: 474px; width: 400px; height: 4px; border-radius: 2px; background: #3AF9A2; transform-origin: 50% 50%; }
+    #s01-t { position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-size: 122px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-glow"></div>
+    <div id="s01-cam" class="cam">
+      <div id="s01-k" class="kick"><span class="w">Departamento</span> <span class="w">Administrativo</span> <span class="w">de</span> <span class="w">Planeación</span></div>
+      <div id="s01-line"></div>
+      <h1 id="s01-t" class="h"><span class="w">Gerencia</span> <span class="w">de</span> <span class="w mint">Catastro</span></h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      const tl = gsap.timeline({ paused: true });
+      // Brillo menta que se abre en el centro
+      tl.fromTo("#s01-glow", { scale: 0.15, opacity: 0 }, { scale: 1.25, opacity: 1, duration: 1.6, ease: "power2.out" }, 0);
+      tl.to("#s01-glow", { scale: 1.4, duration: 3.25, ease: "sine.inOut" }, 1.6);
+      tl.fromTo("#s01-cam", { scale: 1 }, { scale: 1.05, duration: 4.5, ease: "none" }, 0);
+      words(tl, "#s01-k", [0.18, 0.88, 1.7, 1.82], { y: 20 });
+      tl.fromTo("#s01-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 2.4);
+      words(tl, "#s01-t", [2.98, 3.48, 3.58], { y: 70, d: 0.5 });
+      tl.to("#s01-cam", { opacity: 0, scale: 1.12, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, 4.5);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

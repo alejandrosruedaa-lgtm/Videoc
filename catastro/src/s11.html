@@ -1,0 +1,46 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s11-h { position: absolute; left: 150px; top: 112px; font-size: 56px; }
+    #s11-a { left: 150px; top: 230px; }
+    #s11-b { left: 260px; top: 240px; }
+    #s11-ring { border-radius: 30px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+    <div id="s11-cam" class="cam">
+      <h2 id="s11-h" class="h"><span class="w">Liquidación</span> <span class="w">con</span> <span class="w mint">plazo</span> <span class="w">y</span> <span class="w mint">carpeta</span> <span class="w">definidos.</span></h2>
+      <div id="s11-a" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1620" data-h="640"><div id="s11-acv" class="bw-cv" data-nw="3064" data-nh="1593"><img src="assets/capturas/02-contratos.png" alt="Contratos y Convenios" />
+          <div id="s11-row" class="hl" data-r="40,1364,3000,96"></div>
+          <div id="s11-ring" class="hl" data-r="1355,1378,230,68"></div></div></div></div>
+      <div id="s11-b" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1400" data-h="560"><div id="s11-bcv" class="bw-cv" data-nw="3064" data-nh="1211"><img src="assets/capturas/03-expediente.png" alt="Carpetas del expediente" />
+          <div id="s11-f7" class="hl" data-r="40,969,2980,96"></div></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s11-cam", { scale: 1 }, { scale: 1.03, duration: 7.3, ease: "none" }, 0);
+      words(tl, "#s11-h", [0.24, 0.96, 2.78, 2.9, 4.64, 4.8]);
+      floatIn(tl, "#s11-a", 0.05, { r: 2 });
+      // Zoom a la fila «Por liquidar»
+      const f = view("#s11-acv", [0, 0, 3064, 1211]), r = view("#s11-acv", [300, 1110, 2400, 600]);
+      tl.fromTo("#s11-acv", { scale: f.scale, x: f.x, y: f.y }, { scale: f.scale, x: f.x, y: f.y, duration: 0.01 }, 0);
+      tl.to("#s11-acv", { scale: r.scale, x: r.x, y: r.y, duration: 1.0, ease: "power3.inOut" }, 0.5);
+      glowIn(tl, "#s11-row", 0.96);
+      glowIn(tl, "#s11-ring", 1.8);
+      tl.to("#s11-ring", { scale: 1.08, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.15);
+      tl.to("#s11-a", { x: -260, scale: 0.86, opacity: 0, duration: 0.5, ease: "power3.in" }, 3.75);
+      // La carpeta 07. Terminación, liquidación y cierre
+      floatIn(tl, "#s11-b", 3.95, { r: 3, x: 200 });
+      const b = view("#s11-bcv", [0, 0, 3064, 1211]);
+      tl.fromTo("#s11-bcv", { scale: b.scale, x: b.x, y: b.y }, { scale: b.scale * 1.06, x: b.x, y: b.y - 30, duration: 3.3, ease: "none" }, 3.95);
+      glowIn(tl, "#s11-f7", 4.64);
+      tl.to(["#s11-h", "#s11-b"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 7.0);
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

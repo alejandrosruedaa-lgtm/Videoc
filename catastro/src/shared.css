@@ -1,0 +1,41 @@
+
+/* Identidad: Manual de Identidad Visual — Gobernación de Antioquia (igual al video del Observatorio).
+   Poppins; #0B5640 fondo, #018D38 botones, menta #3AF9A2 acento, blanco; tarjetas blancas con una esquina recta. */
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+#root { --vo: #0B5640; --vo2: #08432f; --v: #018D38; --menta: #3AF9A2;
+  position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #fff; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mint { color: var(--menta); }
+.w { display: inline-block; }
+.h { font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #fff; }
+.kick { font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--menta); }
+.card { position: absolute; background: #fff; color: var(--vo); border-radius: 22px 22px 22px 0; box-shadow: 0 30px 70px rgba(3,30,21,.38); }
+.iconc { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(58,249,162,.22); color: var(--v); flex: none; }
+.iconc svg { width: 56%; height: 56%; stroke-width: 2.1; }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 16px; background: var(--menta); color: var(--vo);
+  font-weight: 700; border-radius: 999px; padding: 14px 34px 14px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.22); white-space: nowrap; }
+.pill .iconc { background: var(--vo); color: var(--menta); }
+/* Marco de navegador blanco con tres puntos grises */
+.bw { position: absolute; background: #fff; border-radius: 18px 18px 18px 0; overflow: hidden;
+  box-shadow: 0 50px 110px rgba(2,25,17,.5), 0 0 0 1px rgba(255,255,255,.4); transform-origin: 50% 50%; }
+.bw-bar { height: 44px; background: #eef1ef; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.bw-bar i { width: 13px; height: 13px; border-radius: 50%; background: #c4ccc8; display: block; }
+.bw-view { position: relative; overflow: hidden; background: #f7f7f7; }
+.bw-cv { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.bw-cv img { display: block; }
+.hl { position: absolute; border: 5px solid var(--menta); border-radius: 12px; background: rgba(58,249,162,.14);
+  box-shadow: 0 0 0 6px rgba(58,249,162,.18); opacity: 0; }
+.mask { position: absolute; background: #ffffff; }
+.notif { position: absolute; border-radius: 16px 16px 16px 0; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(2,25,17,.55), 0 0 0 3px rgba(58,249,162,.6); }
+.notif img { display: block; width: 100%; }
+.cursor { position: absolute; width: 58px; height: 58px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+.cursor svg { width: 100%; height: 100%; fill: #0B5640; stroke: #fff; stroke-width: 1.6; }
+.ripple { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 5px solid var(--menta); opacity: 0; }
+.sweep { position: absolute; top: -300px; left: 0; width: 1100px; height: 1700px; background: #018D38; transform-origin: 50% 50%; }
+.sweep::before { content: ""; position: absolute; left: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+.sweep::after { content: ""; position: absolute; right: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }

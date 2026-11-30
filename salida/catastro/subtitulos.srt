@@ -1,0 +1,196 @@
+1
+00:00:00,100 --> 00:00:02,880
+Departamento Administrativo de Planeación.
+
+2
+00:00:02,900 --> 00:00:04,820
+Gerencia de Catastro.
+
+3
+00:00:04,880 --> 00:00:05,920
+La gestión contractual
+
+4
+00:00:05,940 --> 00:00:07,440
+de la Gerencia se ha apoyado
+
+5
+00:00:07,460 --> 00:00:08,580
+en una hoja de cálculo
+
+6
+00:00:08,600 --> 00:00:10,500
+de más de treinta columnas,
+
+7
+00:00:10,520 --> 00:00:12,100
+alimentada a mano.
+
+8
+00:00:12,120 --> 00:00:13,680
+La información existía,
+
+9
+00:00:13,700 --> 00:00:15,660
+pero estaba repartida entre correos,
+
+10
+00:00:15,680 --> 00:00:17,340
+carpetas y actas.
+
+11
+00:00:17,360 --> 00:00:18,600
+El seguimiento dependía
+
+12
+00:00:18,620 --> 00:00:20,180
+del control manual.
+
+13
+00:00:20,200 --> 00:00:20,720
+Hoy,
+
+14
+00:00:20,740 --> 00:00:22,540
+la Gerencia cuenta con un espacio
+
+15
+00:00:22,560 --> 00:00:25,080
+único para todo el ciclo contractual:
+
+16
+00:00:25,100 --> 00:00:27,580
+Contractual, Gerencia de Catastro.
+
+17
+00:00:27,600 --> 00:00:29,040
+Cada contrato o convenio
+
+18
+00:00:29,060 --> 00:00:30,960
+se registra una sola vez,
+
+19
+00:00:30,980 --> 00:00:32,380
+y su expediente se organiza
+
+20
+00:00:32,400 --> 00:00:33,960
+de forma automática.
+
+21
+00:00:33,980 --> 00:00:35,140
+Contratos y convenios
+
+22
+00:00:35,160 --> 00:00:36,700
+quedan en un mismo lugar,
+
+23
+00:00:36,720 --> 00:00:37,660
+con su valor,
+
+24
+00:00:37,680 --> 00:00:40,220
+su modalidad y su fecha final vigente,
+
+25
+00:00:40,240 --> 00:00:41,420
+siempre al día.
+
+26
+00:00:41,440 --> 00:00:43,160
+Cada designación de supervisión
+
+27
+00:00:43,180 --> 00:00:44,300
+queda registrada,
+
+28
+00:00:44,320 --> 00:00:46,320
+con su acta y su historial.
+
+29
+00:00:46,340 --> 00:00:47,700
+Los informes de supervisión
+
+30
+00:00:47,720 --> 00:00:49,780
+de cada mes se generan solos,
+
+31
+00:00:49,800 --> 00:00:52,420
+con sus plazos calculados en días hábiles.
+
+32
+00:00:52,440 --> 00:00:54,620
+Cada supervisor ve sus pendientes,
+
+33
+00:00:54,640 --> 00:00:56,220
+y cada informe queda vinculado
+
+34
+00:00:56,240 --> 00:00:58,380
+a su contrato y a su expediente.
+
+35
+00:00:58,400 --> 00:00:59,900
+Las modificaciones actualizan
+
+36
+00:00:59,920 --> 00:01:01,440
+las fechas del contrato…
+
+37
+00:01:01,460 --> 00:01:03,320
+y las alertas llegan por correo
+
+38
+00:01:03,340 --> 00:01:05,240
+antes de cada vencimiento.
+
+39
+00:01:05,260 --> 00:01:06,680
+Cuando el contrato termina,
+
+40
+00:01:06,700 --> 00:01:08,080
+el sistema avisa el plazo
+
+41
+00:01:08,100 --> 00:01:09,500
+de liquidación y señala
+
+42
+00:01:09,520 --> 00:01:10,740
+la carpeta donde debe
+
+43
+00:01:10,760 --> 00:01:12,480
+quedar cada documento.
+
+44
+00:01:12,500 --> 00:01:14,220
+Del registro a la liquidación,
+
+45
+00:01:14,240 --> 00:01:15,120
+cada etapa queda
+
+46
+00:01:15,140 --> 00:01:17,420
+documentada y con seguimiento.
+
+47
+00:01:17,440 --> 00:01:19,340
+Información organizada.
+
+48
+00:01:19,360 --> 00:01:20,800
+Para una gestión contractual
+
+49
+00:01:20,820 --> 00:01:22,860
+oportuna y verificable.
+

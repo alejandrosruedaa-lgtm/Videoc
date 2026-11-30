@@ -1,0 +1,136 @@
+<template>
+  <style>
+    
+/* Identidad: Manual de Identidad Visual — Gobernación de Antioquia (igual al video del Observatorio).
+   Poppins; #0B5640 fondo, #018D38 botones, menta #3AF9A2 acento, blanco; tarjetas blancas con una esquina recta. */
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+#root { --vo: #0B5640; --vo2: #08432f; --v: #018D38; --menta: #3AF9A2;
+  position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #fff; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mint { color: var(--menta); }
+.w { display: inline-block; }
+.h { font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #fff; }
+.kick { font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--menta); }
+.card { position: absolute; background: #fff; color: var(--vo); border-radius: 22px 22px 22px 0; box-shadow: 0 30px 70px rgba(3,30,21,.38); }
+.iconc { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(58,249,162,.22); color: var(--v); flex: none; }
+.iconc svg { width: 56%; height: 56%; stroke-width: 2.1; }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 16px; background: var(--menta); color: var(--vo);
+  font-weight: 700; border-radius: 999px; padding: 14px 34px 14px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.22); white-space: nowrap; }
+.pill .iconc { background: var(--vo); color: var(--menta); }
+/* Marco de navegador blanco con tres puntos grises */
+.bw { position: absolute; background: #fff; border-radius: 18px 18px 18px 0; overflow: hidden;
+  box-shadow: 0 50px 110px rgba(2,25,17,.5), 0 0 0 1px rgba(255,255,255,.4); transform-origin: 50% 50%; }
+.bw-bar { height: 44px; background: #eef1ef; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.bw-bar i { width: 13px; height: 13px; border-radius: 50%; background: #c4ccc8; display: block; }
+.bw-view { position: relative; overflow: hidden; background: #f7f7f7; }
+.bw-cv { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.bw-cv img { display: block; }
+.hl { position: absolute; border: 5px solid var(--menta); border-radius: 12px; background: rgba(58,249,162,.14);
+  box-shadow: 0 0 0 6px rgba(58,249,162,.18); opacity: 0; }
+.mask { position: absolute; background: #ffffff; }
+.notif { position: absolute; border-radius: 16px 16px 16px 0; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(2,25,17,.55), 0 0 0 3px rgba(58,249,162,.6); }
+.notif img { display: block; width: 100%; }
+.cursor { position: absolute; width: 58px; height: 58px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+.cursor svg { width: 100%; height: 100%; fill: #0B5640; stroke: #fff; stroke-width: 1.6; }
+.ripple { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 5px solid var(--menta); opacity: 0; }
+.sweep { position: absolute; top: -300px; left: 0; width: 1100px; height: 1700px; background: #018D38; transform-origin: 50% 50%; }
+.sweep::before { content: ""; position: absolute; left: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+.sweep::after { content: ""; position: absolute; right: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+
+    #s09-h { position: absolute; left: 150px; top: 112px; font-size: 54px; }
+    #s09-bw { left: 150px; top: 230px; }
+    #s09-card { left: 150px; top: 330px; width: 400px; padding: 30px 32px; }
+    #s09-card .t { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 700; margin-bottom: 18px; }
+    #s09-card .iconc { width: 58px; height: 58px; }
+    #s09-card .r { font-size: 28px; font-weight: 700; padding: 12px 0; border-top: 2px solid #e3ebe6; letter-spacing: -0.01em; }
+    #s09-card .r b { color: #018D38; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div id="s09-cam" class="cam">
+      <h2 id="s09-h" class="h"><span class="w">Cada</span> <span class="w">informe,</span> <span class="w mint">vinculado</span> <span class="w">a</span> <span class="w">su</span> <span class="w">contrato</span> <span class="w">y</span> <span class="w">su</span> <span class="w">expediente.</span></h2>
+      <div id="s09-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1620" data-h="640"><div id="s09-cv" class="bw-cv" data-nw="3064" data-nh="1497"><img src="assets/capturas/05-informes.png" alt="Seguimiento de Informes de Supervisión" />
+          <div id="s09-h1" class="hl" data-r="2520,400,530,1060"></div>
+          <div id="s09-h2" class="hl" data-r="1005,400,280,1060"></div>
+          <div id="s09-h3" class="hl" data-r="725,400,270,1060"></div></div></div></div>
+      <div id="s09-card" class="card"><div class="t"><div class="iconc"><svg  data-icon="calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg></div>Plazos del informe</div>
+        <div class="r" id="s09-r1"><b>Día 5</b> · Operador</div><div class="r" id="s09-r2"><b>Día 10</b> · Supervisión</div><div class="r" id="s09-r3">Días hábiles y festivos</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+            // ---- ayudas compartidas (tools/build.py las inserta en cada escena) ----
+      const Q = (s) => document.querySelectorAll(s);
+      // Palabras que entran con desenfoque de movimiento, sincronizadas con la voz
+      function words(tl, sel, times, o) {
+        o = o || {};
+        Q(sel + " .w").forEach((w, i) => {
+          const t = times[Math.min(i, times.length - 1)];
+          tl.fromTo(w, { y: o.y == null ? 46 : o.y, opacity: 0, filter: "blur(12px)" },
+            { y: 0, opacity: 1, filter: "blur(0px)", duration: o.d || 0.4, ease: "power3.out" }, Math.max(0, t - 0.08));
+        });
+      }
+      // Pantalla que entra flotando: desde abajo, leve rotación, sombra
+      function floatIn(tl, sel, t, o) {
+        o = o || {};
+        tl.fromTo(sel, { y: o.y == null ? 300 : o.y, x: o.x || 0, rotation: o.r == null ? 4 : o.r, rotationX: 14, opacity: 0, scale: o.s || 0.9 },
+          { y: 0, x: 0, rotation: o.r2 || 0, rotationX: 0, opacity: 1, scale: 1, duration: o.d || 0.95, ease: "back.out(1.15)" }, t);
+      }
+      // Ajusta marcos de navegador: tamaño de la vista y posición de resaltados (coordenadas de la captura original)
+      function setupFrames() {
+        Q("#root .bw-view").forEach((v) => {
+          const W = +v.dataset.w, Hh = +v.dataset.h, cv = v.querySelector(".bw-cv"), k = W / +cv.dataset.nw;
+          v.style.width = W + "px"; v.style.height = Hh + "px"; v.parentElement.style.width = W + "px";
+          cv.dataset.k = k; cv.querySelector("img").style.width = W + "px";
+          cv.querySelectorAll("[data-r]").forEach((e) => {
+            const [x, y, w, h] = e.dataset.r.split(",").map(Number);
+            e.style.left = x * k + "px"; e.style.top = y * k + "px"; e.style.width = w * k + "px"; e.style.height = h * k + "px";
+          });
+        });
+      }
+      // Encuadre de cámara sobre una zona [x, y, ancho, alto] de la captura original
+      function view(cvSel, r) {
+        const cv = document.querySelector(cvSel), v = cv.parentElement;
+        const W = +v.dataset.w, Hh = +v.dataset.h, k = +cv.dataset.k, nw = +cv.dataset.nw, nh = +cv.dataset.nh;
+        const s = Math.max(1, Math.min(W / (r[2] * k), Hh / (r[3] * k)));
+        let x = W / 2 - (r[0] + r[2] / 2) * k * s, y = Hh / 2 - (r[1] + r[3] / 2) * k * s;
+        x = Math.min(0, Math.max(W - nw * k * s, x)); y = Math.min(0, Math.max(Hh - nh * k * s, y));
+        return { scale: s, x: x, y: y };
+      }
+      // Resaltado menta que aparece y respira
+      function glowIn(tl, sel, t) {
+        tl.fromTo(sel, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, t);
+      }
+      // ---- fin de ayudas ----
+
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s09-cam", { scale: 1 }, { scale: 1.03, duration: 6.0, ease: "none" }, 0);
+      const g = view("#s09-cv", [0, 286, 3064, 1211]), s = view("#s09-cv", [1450, 300, 1614, 638]),
+        e = view("#s09-cv", [340, 300, 1614, 638]), c = view("#s09-cv", [100, 300, 1614, 638]);
+      tl.fromTo("#s09-cv", { scale: g.scale, x: g.x, y: g.y }, { scale: g.scale, x: g.x, y: g.y, duration: 0.01 }, 0);
+      // El marco se corre a la derecha y entra la tarjeta de plazos
+      tl.fromTo("#s09-bw", { x: 0, scale: 1, transformOrigin: "100% 50%" }, { x: 0, scale: 0.74, transformOrigin: "100% 50%", duration: 0.7, ease: "power3.inOut" }, 0.05);
+      tl.fromTo("#s09-card", { x: -300, opacity: 0, rotation: -4 }, { x: 0, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.5);
+      ["#s09-r1", "#s09-r2", "#s09-r3"].forEach((r, i) => tl.fromTo(r, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.85 + i * 0.2));
+      // Cada supervisor ve sus pendientes
+      tl.to("#s09-cv", { scale: s.scale, x: s.x, y: s.y, duration: 0.7, ease: "power3.inOut" }, 1.2);
+      glowIn(tl, "#s09-h1", 1.5);
+      tl.to("#s09-h1", { opacity: 0, duration: 0.25 }, 2.6);
+      // ... cada informe, con su enlace
+      tl.to("#s09-cv", { scale: e.scale, x: e.x, y: e.y, duration: 0.7, ease: "power3.inOut" }, 2.55);
+      glowIn(tl, "#s09-h2", 2.82);
+      tl.to("#s09-h2", { opacity: 0, duration: 0.25 }, 4.0);
+      tl.to("#s09-cv", { scale: c.scale, x: c.x, y: c.y, duration: 0.5, ease: "power3.inOut" }, 3.95);
+      glowIn(tl, "#s09-h3", 4.24);
+      words(tl, "#s09-h", [2.58, 2.82, 3.56, 4.0, 4.1, 4.24, 5.0, 5.05, 5.12]);
+      tl.to(["#s09-h", "#s09-bw", "#s09-card"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 5.72);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

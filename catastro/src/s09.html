@@ -1,0 +1,52 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s09-h { position: absolute; left: 150px; top: 112px; font-size: 54px; }
+    #s09-bw { left: 150px; top: 230px; }
+    #s09-card { left: 150px; top: 330px; width: 400px; padding: 30px 32px; }
+    #s09-card .t { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 700; margin-bottom: 18px; }
+    #s09-card .iconc { width: 58px; height: 58px; }
+    #s09-card .r { font-size: 28px; font-weight: 700; padding: 12px 0; border-top: 2px solid #e3ebe6; letter-spacing: -0.01em; }
+    #s09-card .r b { color: #018D38; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div id="s09-cam" class="cam">
+      <h2 id="s09-h" class="h"><span class="w">Cada</span> <span class="w">informe,</span> <span class="w mint">vinculado</span> <span class="w">a</span> <span class="w">su</span> <span class="w">contrato</span> <span class="w">y</span> <span class="w">su</span> <span class="w">expediente.</span></h2>
+      <div id="s09-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="1620" data-h="640"><div id="s09-cv" class="bw-cv" data-nw="3064" data-nh="1497"><img src="assets/capturas/05-informes.png" alt="Seguimiento de Informes de Supervisión" />
+          <div id="s09-h1" class="hl" data-r="2520,400,530,1060"></div>
+          <div id="s09-h2" class="hl" data-r="1005,400,280,1060"></div>
+          <div id="s09-h3" class="hl" data-r="725,400,270,1060"></div></div></div></div>
+      <div id="s09-card" class="card"><div class="t"><div class="iconc"><i data-icon="calendar-days"></i></div>Plazos del informe</div>
+        <div class="r" id="s09-r1"><b>Día 5</b> · Operador</div><div class="r" id="s09-r2"><b>Día 10</b> · Supervisión</div><div class="r" id="s09-r3">Días hábiles y festivos</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s09-cam", { scale: 1 }, { scale: 1.03, duration: 6.0, ease: "none" }, 0);
+      const g = view("#s09-cv", [0, 286, 3064, 1211]), s = view("#s09-cv", [1450, 300, 1614, 638]),
+        e = view("#s09-cv", [340, 300, 1614, 638]), c = view("#s09-cv", [100, 300, 1614, 638]);
+      tl.fromTo("#s09-cv", { scale: g.scale, x: g.x, y: g.y }, { scale: g.scale, x: g.x, y: g.y, duration: 0.01 }, 0);
+      // El marco se corre a la derecha y entra la tarjeta de plazos
+      tl.fromTo("#s09-bw", { x: 0, scale: 1, transformOrigin: "100% 50%" }, { x: 0, scale: 0.74, transformOrigin: "100% 50%", duration: 0.7, ease: "power3.inOut" }, 0.05);
+      tl.fromTo("#s09-card", { x: -300, opacity: 0, rotation: -4 }, { x: 0, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.5);
+      ["#s09-r1", "#s09-r2", "#s09-r3"].forEach((r, i) => tl.fromTo(r, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.85 + i * 0.2));
+      // Cada supervisor ve sus pendientes
+      tl.to("#s09-cv", { scale: s.scale, x: s.x, y: s.y, duration: 0.7, ease: "power3.inOut" }, 1.2);
+      glowIn(tl, "#s09-h1", 1.5);
+      tl.to("#s09-h1", { opacity: 0, duration: 0.25 }, 2.6);
+      // ... cada informe, con su enlace
+      tl.to("#s09-cv", { scale: e.scale, x: e.x, y: e.y, duration: 0.7, ease: "power3.inOut" }, 2.55);
+      glowIn(tl, "#s09-h2", 2.82);
+      tl.to("#s09-h2", { opacity: 0, duration: 0.25 }, 4.0);
+      tl.to("#s09-cv", { scale: c.scale, x: c.x, y: c.y, duration: 0.5, ease: "power3.inOut" }, 3.95);
+      glowIn(tl, "#s09-h3", 4.24);
+      words(tl, "#s09-h", [2.58, 2.82, 3.56, 4.0, 4.1, 4.24, 5.0, 5.05, 5.12]);
+      tl.to(["#s09-h", "#s09-bw", "#s09-card"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in", stagger: 0.03 }, 5.72);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

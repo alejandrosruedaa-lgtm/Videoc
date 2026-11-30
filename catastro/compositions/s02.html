@@ -1,0 +1,119 @@
+<template>
+  <style>
+    
+/* Identidad: Manual de Identidad Visual — Gobernación de Antioquia (igual al video del Observatorio).
+   Poppins; #0B5640 fondo, #018D38 botones, menta #3AF9A2 acento, blanco; tarjetas blancas con una esquina recta. */
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+#root { --vo: #0B5640; --vo2: #08432f; --v: #018D38; --menta: #3AF9A2;
+  position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #fff; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mint { color: var(--menta); }
+.w { display: inline-block; }
+.h { font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #fff; }
+.kick { font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--menta); }
+.card { position: absolute; background: #fff; color: var(--vo); border-radius: 22px 22px 22px 0; box-shadow: 0 30px 70px rgba(3,30,21,.38); }
+.iconc { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(58,249,162,.22); color: var(--v); flex: none; }
+.iconc svg { width: 56%; height: 56%; stroke-width: 2.1; }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 16px; background: var(--menta); color: var(--vo);
+  font-weight: 700; border-radius: 999px; padding: 14px 34px 14px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.22); white-space: nowrap; }
+.pill .iconc { background: var(--vo); color: var(--menta); }
+/* Marco de navegador blanco con tres puntos grises */
+.bw { position: absolute; background: #fff; border-radius: 18px 18px 18px 0; overflow: hidden;
+  box-shadow: 0 50px 110px rgba(2,25,17,.5), 0 0 0 1px rgba(255,255,255,.4); transform-origin: 50% 50%; }
+.bw-bar { height: 44px; background: #eef1ef; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.bw-bar i { width: 13px; height: 13px; border-radius: 50%; background: #c4ccc8; display: block; }
+.bw-view { position: relative; overflow: hidden; background: #f7f7f7; }
+.bw-cv { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.bw-cv img { display: block; }
+.hl { position: absolute; border: 5px solid var(--menta); border-radius: 12px; background: rgba(58,249,162,.14);
+  box-shadow: 0 0 0 6px rgba(58,249,162,.18); opacity: 0; }
+.mask { position: absolute; background: #ffffff; }
+.notif { position: absolute; border-radius: 16px 16px 16px 0; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(2,25,17,.55), 0 0 0 3px rgba(58,249,162,.6); }
+.notif img { display: block; width: 100%; }
+.cursor { position: absolute; width: 58px; height: 58px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+.cursor svg { width: 100%; height: 100%; fill: #0B5640; stroke: #fff; stroke-width: 1.6; }
+.ripple { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 5px solid var(--menta); opacity: 0; }
+.sweep { position: absolute; top: -300px; left: 0; width: 1100px; height: 1700px; background: #018D38; transform-origin: 50% 50%; }
+.sweep::before { content: ""; position: absolute; left: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+.sweep::after { content: ""; position: absolute; right: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+
+    #s02-h { position: absolute; left: 150px; top: 250px; width: 600px; font-size: 62px; }
+    #s02-p { left: 150px; top: 640px; font-size: 40px; }
+    #s02-p .iconc { width: 58px; height: 58px; }
+    #s02-bw { left: 800px; top: 190px; }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-cam" class="cam">
+      <h2 id="s02-h" class="h"><span class="w">Hoy,</span> <span class="w">el</span> <span class="w">seguimiento</span> <span class="w">se</span> <span class="w">apoya</span> <span class="w">en</span> <span class="w">una</span> <span class="w mint">hoja</span> <span class="w mint">de</span> <span class="w mint">cálculo</span></h2>
+      <div id="s02-p" class="pill"><div class="iconc"><svg  data-icon="sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></svg></div>más de 30 columnas</div>
+      <div id="s02-bw" class="bw"><div class="bw-bar"><i></i><i></i><i></i></div>
+        <div class="bw-view" data-w="980" data-h="580"><div id="s02-cv" class="bw-cv" data-nw="3060" data-nh="1070"><img src="assets/capturas/00-excel-antes-suave.png" alt="Hoja de cálculo «Estado de la contratación»" /></div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+            // ---- ayudas compartidas (tools/build.py las inserta en cada escena) ----
+      const Q = (s) => document.querySelectorAll(s);
+      // Palabras que entran con desenfoque de movimiento, sincronizadas con la voz
+      function words(tl, sel, times, o) {
+        o = o || {};
+        Q(sel + " .w").forEach((w, i) => {
+          const t = times[Math.min(i, times.length - 1)];
+          tl.fromTo(w, { y: o.y == null ? 46 : o.y, opacity: 0, filter: "blur(12px)" },
+            { y: 0, opacity: 1, filter: "blur(0px)", duration: o.d || 0.4, ease: "power3.out" }, Math.max(0, t - 0.08));
+        });
+      }
+      // Pantalla que entra flotando: desde abajo, leve rotación, sombra
+      function floatIn(tl, sel, t, o) {
+        o = o || {};
+        tl.fromTo(sel, { y: o.y == null ? 300 : o.y, x: o.x || 0, rotation: o.r == null ? 4 : o.r, rotationX: 14, opacity: 0, scale: o.s || 0.9 },
+          { y: 0, x: 0, rotation: o.r2 || 0, rotationX: 0, opacity: 1, scale: 1, duration: o.d || 0.95, ease: "back.out(1.15)" }, t);
+      }
+      // Ajusta marcos de navegador: tamaño de la vista y posición de resaltados (coordenadas de la captura original)
+      function setupFrames() {
+        Q("#root .bw-view").forEach((v) => {
+          const W = +v.dataset.w, Hh = +v.dataset.h, cv = v.querySelector(".bw-cv"), k = W / +cv.dataset.nw;
+          v.style.width = W + "px"; v.style.height = Hh + "px"; v.parentElement.style.width = W + "px";
+          cv.dataset.k = k; cv.querySelector("img").style.width = W + "px";
+          cv.querySelectorAll("[data-r]").forEach((e) => {
+            const [x, y, w, h] = e.dataset.r.split(",").map(Number);
+            e.style.left = x * k + "px"; e.style.top = y * k + "px"; e.style.width = w * k + "px"; e.style.height = h * k + "px";
+          });
+        });
+      }
+      // Encuadre de cámara sobre una zona [x, y, ancho, alto] de la captura original
+      function view(cvSel, r) {
+        const cv = document.querySelector(cvSel), v = cv.parentElement;
+        const W = +v.dataset.w, Hh = +v.dataset.h, k = +cv.dataset.k, nw = +cv.dataset.nw, nh = +cv.dataset.nh;
+        const s = Math.max(1, Math.min(W / (r[2] * k), Hh / (r[3] * k)));
+        let x = W / 2 - (r[0] + r[2] / 2) * k * s, y = Hh / 2 - (r[1] + r[3] / 2) * k * s;
+        x = Math.min(0, Math.max(W - nw * k * s, x)); y = Math.min(0, Math.max(Hh - nh * k * s, y));
+        return { scale: s, x: x, y: y };
+      }
+      // Resaltado menta que aparece y respira
+      function glowIn(tl, sel, t) {
+        tl.fromTo(sel, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, t);
+      }
+      // ---- fin de ayudas ----
+
+      setupFrames();
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s02-cam", { scale: 1 }, { scale: 1.04, duration: 7.25, ease: "none" }, 0);
+      // La hoja de cálculo entra inclinada y hace zoom lento sobre las columnas
+      tl.fromTo("#s02-bw", { y: 360, rotation: -7, rotationY: 22, opacity: 0, scale: 0.85 },
+        { y: 0, rotation: -3, rotationY: 8, opacity: 1, scale: 1, duration: 1.1, ease: "back.out(1.1)" }, 0.05);
+      tl.to("#s02-bw", { rotation: -1.5, rotationY: 4, duration: 6.0, ease: "sine.inOut" }, 1.15);
+      const a = view("#s02-cv", [0, 0, 1650, 980]), b = view("#s02-cv", [700, 60, 1150, 680]);
+      tl.fromTo("#s02-cv", { scale: a.scale, x: a.x, y: a.y }, { scale: b.scale, x: b.x, y: b.y, duration: 7.0, ease: "sine.inOut" }, 0.1);
+      words(tl, "#s02-h", [0.16, 0.26, 0.36, 2.0, 2.1, 2.2, 2.3, 3.0, 3.12, 3.24]);
+      tl.fromTo("#s02-p", { scale: 0, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.5, ease: "back.out(2.4)" }, 4.4);
+      tl.to(["#s02-h", "#s02-p"], { x: -120, opacity: 0, filter: "blur(10px)", duration: 0.35, ease: "power2.in", stagger: 0.05 }, 6.85);
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

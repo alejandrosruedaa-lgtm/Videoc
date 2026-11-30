@@ -1,0 +1,117 @@
+<template>
+  <style>
+    
+/* Identidad: Manual de Identidad Visual — Gobernación de Antioquia (igual al video del Observatorio).
+   Poppins; #0B5640 fondo, #018D38 botones, menta #3AF9A2 acento, blanco; tarjetas blancas con una esquina recta. */
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+#root { --vo: #0B5640; --vo2: #08432f; --v: #018D38; --menta: #3AF9A2;
+  position: absolute; inset: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #fff; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mint { color: var(--menta); }
+.w { display: inline-block; }
+.h { font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; color: #fff; }
+.kick { font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--menta); }
+.card { position: absolute; background: #fff; color: var(--vo); border-radius: 22px 22px 22px 0; box-shadow: 0 30px 70px rgba(3,30,21,.38); }
+.iconc { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(58,249,162,.22); color: var(--v); flex: none; }
+.iconc svg { width: 56%; height: 56%; stroke-width: 2.1; }
+.pill { position: absolute; display: inline-flex; align-items: center; gap: 16px; background: var(--menta); color: var(--vo);
+  font-weight: 700; border-radius: 999px; padding: 14px 34px 14px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.22); white-space: nowrap; }
+.pill .iconc { background: var(--vo); color: var(--menta); }
+/* Marco de navegador blanco con tres puntos grises */
+.bw { position: absolute; background: #fff; border-radius: 18px 18px 18px 0; overflow: hidden;
+  box-shadow: 0 50px 110px rgba(2,25,17,.5), 0 0 0 1px rgba(255,255,255,.4); transform-origin: 50% 50%; }
+.bw-bar { height: 44px; background: #eef1ef; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.bw-bar i { width: 13px; height: 13px; border-radius: 50%; background: #c4ccc8; display: block; }
+.bw-view { position: relative; overflow: hidden; background: #f7f7f7; }
+.bw-cv { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.bw-cv img { display: block; }
+.hl { position: absolute; border: 5px solid var(--menta); border-radius: 12px; background: rgba(58,249,162,.14);
+  box-shadow: 0 0 0 6px rgba(58,249,162,.18); opacity: 0; }
+.mask { position: absolute; background: #ffffff; }
+.notif { position: absolute; border-radius: 16px 16px 16px 0; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(2,25,17,.55), 0 0 0 3px rgba(58,249,162,.6); }
+.notif img { display: block; width: 100%; }
+.cursor { position: absolute; width: 58px; height: 58px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+.cursor svg { width: 100%; height: 100%; fill: #0B5640; stroke: #fff; stroke-width: 1.6; }
+.ripple { position: absolute; width: 110px; height: 110px; border-radius: 50%; border: 5px solid var(--menta); opacity: 0; }
+.sweep { position: absolute; top: -300px; left: 0; width: 1100px; height: 1700px; background: #018D38; transform-origin: 50% 50%; }
+.sweep::before { content: ""; position: absolute; left: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+.sweep::after { content: ""; position: absolute; right: -70px; top: 0; bottom: 0; width: 70px; background: #7ff7c2; }
+
+    #s01-glow { position: absolute; left: 460px; top: 40px; width: 1000px; height: 1000px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(58,249,162,.42) 0%, rgba(58,249,162,.12) 38%, rgba(58,249,162,0) 66%); }
+    #s01-k { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font-size: 30px; }
+    #s01-line { position: absolute; left: 760px; top: 474px; width: 400px; height: 4px; border-radius: 2px; background: #3AF9A2; transform-origin: 50% 50%; }
+    #s01-t { position: absolute; left: 0; right: 0; top: 505px; text-align: center; font-size: 122px; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-glow"></div>
+    <div id="s01-cam" class="cam">
+      <div id="s01-k" class="kick"><span class="w">Departamento</span> <span class="w">Administrativo</span> <span class="w">de</span> <span class="w">Planeación</span></div>
+      <div id="s01-line"></div>
+      <h1 id="s01-t" class="h"><span class="w">Gerencia</span> <span class="w">de</span> <span class="w mint">Catastro</span></h1>
+    </div>
+  </div>
+  <script>
+    (function () {
+            // ---- ayudas compartidas (tools/build.py las inserta en cada escena) ----
+      const Q = (s) => document.querySelectorAll(s);
+      // Palabras que entran con desenfoque de movimiento, sincronizadas con la voz
+      function words(tl, sel, times, o) {
+        o = o || {};
+        Q(sel + " .w").forEach((w, i) => {
+          const t = times[Math.min(i, times.length - 1)];
+          tl.fromTo(w, { y: o.y == null ? 46 : o.y, opacity: 0, filter: "blur(12px)" },
+            { y: 0, opacity: 1, filter: "blur(0px)", duration: o.d || 0.4, ease: "power3.out" }, Math.max(0, t - 0.08));
+        });
+      }
+      // Pantalla que entra flotando: desde abajo, leve rotación, sombra
+      function floatIn(tl, sel, t, o) {
+        o = o || {};
+        tl.fromTo(sel, { y: o.y == null ? 300 : o.y, x: o.x || 0, rotation: o.r == null ? 4 : o.r, rotationX: 14, opacity: 0, scale: o.s || 0.9 },
+          { y: 0, x: 0, rotation: o.r2 || 0, rotationX: 0, opacity: 1, scale: 1, duration: o.d || 0.95, ease: "back.out(1.15)" }, t);
+      }
+      // Ajusta marcos de navegador: tamaño de la vista y posición de resaltados (coordenadas de la captura original)
+      function setupFrames() {
+        Q("#root .bw-view").forEach((v) => {
+          const W = +v.dataset.w, Hh = +v.dataset.h, cv = v.querySelector(".bw-cv"), k = W / +cv.dataset.nw;
+          v.style.width = W + "px"; v.style.height = Hh + "px"; v.parentElement.style.width = W + "px";
+          cv.dataset.k = k; cv.querySelector("img").style.width = W + "px";
+          cv.querySelectorAll("[data-r]").forEach((e) => {
+            const [x, y, w, h] = e.dataset.r.split(",").map(Number);
+            e.style.left = x * k + "px"; e.style.top = y * k + "px"; e.style.width = w * k + "px"; e.style.height = h * k + "px";
+          });
+        });
+      }
+      // Encuadre de cámara sobre una zona [x, y, ancho, alto] de la captura original
+      function view(cvSel, r) {
+        const cv = document.querySelector(cvSel), v = cv.parentElement;
+        const W = +v.dataset.w, Hh = +v.dataset.h, k = +cv.dataset.k, nw = +cv.dataset.nw, nh = +cv.dataset.nh;
+        const s = Math.max(1, Math.min(W / (r[2] * k), Hh / (r[3] * k)));
+        let x = W / 2 - (r[0] + r[2] / 2) * k * s, y = Hh / 2 - (r[1] + r[3] / 2) * k * s;
+        x = Math.min(0, Math.max(W - nw * k * s, x)); y = Math.min(0, Math.max(Hh - nh * k * s, y));
+        return { scale: s, x: x, y: y };
+      }
+      // Resaltado menta que aparece y respira
+      function glowIn(tl, sel, t) {
+        tl.fromTo(sel, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, t);
+      }
+      // ---- fin de ayudas ----
+
+      const tl = gsap.timeline({ paused: true });
+      // Brillo menta que se abre en el centro
+      tl.fromTo("#s01-glow", { scale: 0.15, opacity: 0 }, { scale: 1.25, opacity: 1, duration: 1.6, ease: "power2.out" }, 0);
+      tl.to("#s01-glow", { scale: 1.4, duration: 3.25, ease: "sine.inOut" }, 1.6);
+      tl.fromTo("#s01-cam", { scale: 1 }, { scale: 1.05, duration: 4.5, ease: "none" }, 0);
+      words(tl, "#s01-k", [0.18, 0.88, 1.7, 1.82], { y: 20 });
+      tl.fromTo("#s01-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 2.4);
+      words(tl, "#s01-t", [2.98, 3.48, 3.58], { y: 70, d: 0.5 });
+      tl.to("#s01-cam", { opacity: 0, scale: 1.12, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, 4.5);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

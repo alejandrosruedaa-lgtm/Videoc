@@ -1,0 +1,47 @@
+<template>
+  <style>
+    /*SHARED*/
+    #s12-h { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 72px; }
+    #s12-line { position: absolute; left: 300px; top: 556px; width: 1320px; height: 0; border-top: 6px dashed #3AF9A2; transform-origin: 0 50%; }
+    .s12-n { position: absolute; top: 500px; width: 0; height: 0; }
+    .s12-n .c { position: absolute; left: -60px; top: -4px; width: 120px; height: 120px; border-radius: 50%; background: #fff; color: #0B5640;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(2,25,17,.4); }
+    .s12-n .c svg { width: 56px; height: 56px; stroke-width: 2.2; }
+    .s12-n span { position: absolute; left: -150px; width: 300px; top: 140px; text-align: center; font-size: 30px; font-weight: 700; color: #fff; }
+    #s12-ok { position: absolute; left: -60px; top: -4px; width: 120px; height: 120px; border-radius: 50%; background: #3AF9A2; color: #0B5640;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(58,249,162,.7); }
+    #s12-ok svg { width: 64px; height: 64px; stroke-width: 3.2; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+    <div id="s12-cam" class="cam">
+      <h2 id="s12-h" class="h"><span class="w">Del</span> <span class="w">registro</span> <span class="w">a</span> <span class="w">la</span> <span class="w mint">liquidación.</span></h2>
+      <div id="s12-line"></div>
+      <div class="s12-n" id="s12-n1" style="left:300px"><div class="c"><i data-icon="file-plus"></i></div><span>Registro</span></div>
+      <div class="s12-n" id="s12-n2" style="left:630px"><div class="c"><i data-icon="user-check"></i></div><span>Designación</span></div>
+      <div class="s12-n" id="s12-n3" style="left:960px"><div class="c"><i data-icon="file-text"></i></div><span>Informes</span></div>
+      <div class="s12-n" id="s12-n4" style="left:1290px"><div class="c"><i data-icon="file-pen"></i></div><span>Modificaciones</span></div>
+      <div class="s12-n" id="s12-n5" style="left:1620px"><div class="c"><i data-icon="folder-check"></i></div><span>Liquidación</span><div id="s12-ok"><i data-icon="check"></i></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      /*HELPERS*/
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s12-cam", { scale: 1 }, { scale: 1.05, duration: 4.6, ease: "none" }, 0);
+      words(tl, "#s12-h", [0.18, 0.36, 0.86, 0.94, 1.02]);
+      tl.fromTo("#s12-line", { scaleX: 0 }, { scaleX: 1, duration: 2.3, ease: "power1.inOut" }, 0.4);
+      // Cinco nodos que se encienden en orden
+      [0.4, 0.95, 1.5, 2.05, 2.6].forEach((t, i) => {
+        const n = `#s12-n${i + 1}`;
+        tl.fromTo(n + " .c", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, t - 0.25);
+        tl.fromTo(n + " span", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t - 0.15);
+        tl.to(n + " .c", { backgroundColor: "#3AF9A2", duration: 0.25 }, t);
+        tl.to(n + " .c", { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1 }, t);
+      });
+      // El último termina con un check menta
+      tl.fromTo("#s12-ok", { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.6)" }, 2.82);
+      tl.to("#s12-cam", { opacity: 0, scale: 1.1, duration: 0.3, ease: "power2.in" }, 4.6);
+      window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>
