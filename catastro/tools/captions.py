@@ -36,6 +36,8 @@ for gi, g in enumerate(groups):
     start = max(0, g[0][1] - 0.08)
     end = groups[gi + 1][0][1] - 0.1 if gi + 1 < len(groups) else g[-1][2] + 0.4
     end = min(end, g[-1][2] + 0.7)
+    for cut in (41.3,):  # corte entre parte 1 y parte 2
+        if start < cut < end: end = cut - 0.02
     out.append((round(start, 2), round(end, 2), " ".join(x[0] for x in g)))
 def ts(t):
     h, r = divmod(t, 3600); m, s = divmod(r, 60)

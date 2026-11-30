@@ -95,7 +95,7 @@ con su valor,
 su modalidad y su fecha final vigente,
 
 25
-00:00:40,240 --> 00:00:41,420
+00:00:40,240 --> 00:00:41,280
 siempre al día.
 
 26
